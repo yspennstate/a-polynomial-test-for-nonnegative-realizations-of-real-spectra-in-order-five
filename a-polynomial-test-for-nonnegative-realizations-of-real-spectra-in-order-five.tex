@@ -1,0 +1,857 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\IfFileExists{cleveref.sty}{\usepackage[capitalise,nameinlink]{cleveref}}{}
+\ifdefined\cref\else
+  \def\kindthm{Theorem}\def\kindlem{Lemma}\def\kindprop{Proposition}
+  \def\kindcor{Corollary}\def\kindsec{Section}
+  \def\labelkind#1:#2\endkind{\csname kind#1\endcsname}
+  \newcommand{\cref}[1]{\hyperref[#1]{\labelkind#1\endkind~\ref*{#1}}}%
+\fi
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{A polynomial test for nonnegative realizations of real spectra in order five}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a quantifier-free polynomial test for a list of five real numbers to be the spectrum of an entrywise nonnegative matrix of order five. In the case of two positive entries, the test uses elementary comparisons and at most one quartic discriminant. No optimization or root extraction is required for the decision. We construct a realizing matrix for each accepted list and show that it can be chosen over any subfield of the reals containing the list. We also evaluate Fathi's joint cycle maximum on a region of coefficient space by a cubic equation and exhibit real spectra for which the restricted matrix pattern gives a strictly smaller endpoint elsewhere.
+\end{abstract}
+
+\noindent\textit{2020 Mathematics Subject Classification.} 15A29, 15B48, 15A18.
+
+\noindent\textit{Keywords.} nonnegative matrices, inverse eigenvalue problem, real spectra, characteristic polynomials, directed cycles.
+
+\section{Introduction}
+
+We give a short test in the five real eigenvalues for nonnegative realizability in order five. The test uses only polynomial signs. The most involved comparison is the sign of the discriminant of a monic quartic whose coefficients we give explicitly. The decision includes zeros, repeated eigenvalues and all boundary cases.
+
+In an unrefereed working paper, Fathi \cite[Theorem~1.1 and Section~3]{Fathi} gives an optimization criterion in order five, including nonreal conjugate pairs. For a feasible choice of the first four coefficients of a monic quintic, he states that the admissible constants form a downward ray whose endpoint is the maximum of a compact relaxation in diagonal entries and cycle weights. He also gives a nonnegative lower Hessenberg realization with unit superdiagonal for every realizable polynomial. This characterization already covers real lists. Fathi distinguishes the problem of giving a short quantifier-free polynomial criterion from that of attaining the joint maximum. We address the former question for real lists. The order of the real roots and the signs of an eigenvector allow us to restrict the matrix pattern further. A supporting inequality for two characteristic coefficients then reduces the remaining decision to a discriminant sign.
+
+For two positive entries in the case that cannot be handled by splitting the list, the entire trace may be placed at the first vertex. In addition to the unit superdiagonal, only three reciprocal pairs, one triangle and two longer cycles are needed. We distinguish the largest constant obtained with this pattern from the unrestricted maximum. We evaluate the latter by a cubic equation in a specified coefficient region, directly on the relaxation in \cite[Section~3]{Fathi}. Elsewhere the two maxima can differ even for a prefix coming from a realizable real list. We also show that realizations can be chosen over the field of the given real eigenvalues. The proofs of the test, the evaluation and the field assertion are independent of the general attainment theorem.
+
+The problem in small orders has a long history \cite{LL}. Torre-Mayo and coauthors \cite{TM} gave a characterization in order four by characteristic coefficients and digraphs. For a geometric treatment of order four see Verbeken and Ginis \cite{VG}. Laffey and Meehan \cite{LM} characterized the order-five case of trace zero.
+
+Johnson, Marijuán, Paparella and Pisonero \cite{JMPP} survey the problem, including the case of order five.
+Nazari and Sherafat \cite{NS} study the problem in orders two to five.
+Brannan and Clark \cite{BC} establish the existence of a semialgebraic description for the general problem.
+
+The real and symmetric inverse problems differ \cite{JLL}. Recent work on the symmetric question includes an impossibility region of Jin, Ke and Sui \cite{JKS} and the finite criterion proposed by Wang \cite{Wang}. Cao \cite{Cao} considers a related distinction under doubly stochastic constraints. A symmetric construction suffices for our problem, but a symmetric obstruction need not apply. Our constructions for the cases that split into small groups are symmetric. The two general constructions need no symmetry, and no necessity assertion below relies on a result for symmetric matrices. For related work see Fathi \cite{FathiSym,FathiDiag} and Teklu \cite{Teklu}.
+
+\section{Statement of the criterion}
+
+Call a list \emph{realizable} if it is the spectrum of a real entrywise nonnegative matrix of the same order. Let the input consist of five real numbers $\lambda_i$, and put
+\[
+ p(x)=\prod_{i=1}^5(x-\lambda_i),\qquad s_j=\sum_{i=1}^5\lambda_i^j,\qquad
+ T=s_1,\qquad a=\max_i\lambda_i .
+\]
+Define $W,H,E,F$ by
+\begin{equation}\label{eq:p}
+ \begin{split}
+ W&=(s_2-T^2)/2,\qquad H=(s_3-T^3)/3,\\
+ p(x)&=x^5-Tx^4-Wx^3+(TW-H)x^2+Ex+F .
+ \end{split}
+\end{equation}
+The coefficients follow by expanding the first three power sums. Let $k$ be the number of strictly positive entries, including multiplicities.
+
+\begin{theorem}\label{thm:main}
+Require $T\ge0$ and $a=\max_i|\lambda_i|$. Subject to these two requirements, the following rules are necessary and sufficient.
+\begin{enumerate}
+\item[(i)] For $k\in\{0,1,4,5\}$, accept the list.
+\item[(ii)] For $k=3$ write the list as $a,b,c,-d,-e$ with $a\ge b\ge c>0$ and $0\le d\le e$. If $c\le T$, accept. If $c>T$, require
+\begin{equation}\label{eq:three}
+ H\ge0,\qquad E-TH\le W^2/4.
+\end{equation}
+\item[(iii)] For $k=2$ write the list as $a,b,-c,-d,-e$ with $a\ge b>0$ and $0\le c\le d\le e$. If $c+d\le a$, accept. When $c+d>a$, use the following test.
+
+At $T=0$ require $H>0$, then put $L_0=W-p(0)/H$ and $N=\min(L_0,W/2)$. Require $L_0\ge0$ and $N(W-N)\ge E$.
+
+For $T>0$ divide the five entries by $T$ and recompute all quantities, so $T=1$. Put
+\begin{equation}\label{eq:norm}
+ \begin{split}
+ K&=E-H,\qquad P=p(1)=K+F,\qquad R=W/2,\qquad U=R-1/2,\\
+ \ell&=b(b-1),\qquad \eta=U^2-K,\qquad \Lambda=R^2-K,\\
+ f(u)&=(\Lambda-u^2)(H+R-1-\Lambda+u+u^2).
+ \end{split}
+\end{equation}
+If $\ell\le U$ and $\eta\ge0$, accept. In all other cases require
+\begin{equation}\label{eq:decision}
+\begin{split}
+ &\Lambda\ge0,\qquad \eta<1/4,\qquad
+ 4\eta(H-U+2)^2<(H-2U+6\eta)^2,\\
+ &\operatorname{disc}_u(P-f(u))\le0 .
+\end{split}
+\end{equation}
+\end{enumerate}
+Every accepted list has an explicit realization.
+\end{theorem}
+
+The discriminant in \eqref{eq:decision} is the product of squared differences of the roots of the monic quartic over unordered pairs, counted with multiplicities. It is a polynomial in the coefficients, for example the resultant of the quartic and its derivative. Sorting, counting positive entries and taking minima all amount to finite sign comparisons. The only divisions by input quantities in the test have positive denominators in the branches where they are used. Thus clearing denominators gives a quantifier-free test by polynomial signs in the given five numbers.
+
+In connection with case (iii), Laffey and \v{S}migoc \cite{LS} give a constructive proof of the Boyle--Handelman theorem for real lists with two positive entries and all remaining entries negative, including a bound on the number of zeros to adjoin.
+
+\subsection{Perron facts and the cases that split}
+
+We recall elementary details to cover reducible matrices and repeated eigenvalues. For a nonnegative matrix $A$ of spectral radius $\rho$, an eigenvector $v$ for an eigenvalue of modulus $\rho$ satisfies $A|v|\ge\rho|v|$ entrywise. For $x>\rho$ the series $\sum_{j\ge0}x^{-j-1}A^j$ converges to $(xI-A)^{-1}$ and is nonnegative. Convergence follows from the Jordan form since powers of each block of $A/x$ decay geometrically up to a polynomial factor. Thus $(xI-A)^{-1}|v|\ge |v|/(x-\rho)$. Normalizing this image and passing to a convergent subsequence as $x\downarrow\rho$ gives a nonnegative eigenvector for $\rho$. Also if $Au\ge bu$ with $u\ge0$ nonzero, then $\rho\ge b$, since otherwise the nonnegative inverse at $b$ would imply $u\le0$.
+
+For irreducible $A$ this Perron vector is positive, since zeros propagate along all directed paths from a zero coordinate. Positive diagonal similarity therefore gives constant row sums $\rho$. For $\rho>0$ a real eigenvector for $\rho$ must be constant in this scaling, by equality at a maximum coordinate and propagation along arcs. This also gives geometric simplicity over the complex numbers by taking real and imaginary parts. The powers after division by $\rho$ have maximum row sum one, excluding a nontrivial Jordan block at one. Hence $\rho$ is simple. Any nonzero nonnegative eigenvector is strictly positive by the same propagation, and its eigenvalue is $\rho$ by comparison at the smallest and largest coordinates in the constant row sum scaling.
+
+The two preliminary requirements follow from these facts and the trace. If $k=0$ the zero matrix works. For a nonnegative number $p_0$ and nonpositive entries $-x_i$ with $\sum x_i\le p_0$, start with the scalar $p_0-\sum x_i$. For each $x_i$ adjoin a zero diagonal vertex to the current symmetric matrix, using the column $\sqrt{x_i(r+x_i)}\,u$ and its transpose to couple it to a unit nonnegative Perron vector $u$ of eigenvalue $r$. On the coupled two-dimensional space the new roots are $r+x_i$ and $-x_i$ by their sum and product. The orthogonal complement retains its eigenvalues. This realizes the list with leading entry $p_0$. The construction handles $k=1$ and also $k\ge4$ by keeping any unused positive entries as scalar summands.
+
+For two positive numbers $a\ge b$ suppose the nonpositive entries are divided into groups whose sums of magnitudes $S,L$ satisfy $S,L\le a$ and $S+L\le a+b$. Choose $p_0=\max(S,b)$ and $q_0=a+b-p_0$, so $q_0\ge L$ and both numbers are at most $a$. Construct the two symmetric blocks as above with Perron roots $p_0,q_0$. Couple their unit nonnegative Perron vectors $u,v$ by the off-diagonal block $\sqrt{(a-p_0)(a-q_0)}\,uv^{\mathsf T}$ and its transpose. The coupled part has trace $a+b$ and determinant $ab$, retaining all orthogonal modes. This applies with $S=c+d,L=e$ in (iii) when $c+d\le a$. In (ii) with $c\le T$, keep $c$ as a scalar block and take $S=d,L=e$.
+
+\section{Cycle weights and three positive entries}
+
+For a matrix $A$ write $d_i=A_{ii}$. Give an arc $i\to j$ weight $A_{ij}$. A cycle here means a simple directed cycle of length at least two, counted up to rotation, with weight the product of its arc weights. In $\det(xI-A)$ each collection of vertex-disjoint cycles contributes the product of their weights with one minus sign per cycle and a factor $x-d_i$ for each unused vertex. Indeed the sign of a cycle of length $j$ is $(-1)^{j-1}$ and it supplies $j$ negative entries. We call a two-cycle a pair, and use $w_{ij}=A_{ij}A_{ji}$ for its weight.
+
+The following estimates use trace one and the quantities $K,P,R,U$ of \eqref{eq:norm}.
+
+For the diagonal entries let $D_j$ be their elementary symmetric function of degree $j$. Set
+\[
+ Q=\sum_{i<j}w_{ij},\qquad L=\sum_{i<j}w_{ij}(d_i+d_j),\qquad
+ M=\sum_{\{r,s\}\,:\,r\cap s=\varnothing}w_rw_s ,
+\]
+where the last sum counts unordered disjoint pairs of pairs once. With $w_C$ denoting a cycle weight, the expansion gives
+\begin{equation}\label{eq:cost}
+ \begin{split}
+ Q&=W+D_2,\qquad H=L+\sum_{|C|=3}w_C-D_2+D_3,\\
+ K&=M+D_4-D_3+D_2-QD_2-\sum_{i<j}w_{ij}(d_i^2+d_i d_j+d_j^2)\\
+ &\hspace{22mm}{}-\sum_{|C|=3}w_C\sum_{i\in C}d_i-\sum_{|C|=4}w_C .
+ \end{split}
+\end{equation}
+For example, the cost of a pair $ij$ in $K$ is $d_i+d_j$ plus the second elementary symmetric function of the three unused diagonals. This equals $D_2+d_i^2+d_id_j+d_j^2$ by the trace.
+
+\begin{lemma}\label{lem:matching}
+There is a $k_0\in[0,Q/2]$ such that
+\[
+ M\le k_0(Q-k_0),\qquad (1-\max_i d_i)k_0\le L .
+\]
+In particular, if $W\ge2$, then $K\le R^2$.
+\end{lemma}
+\begin{proof}
+While two disjoint pairs have positive weights, subtract the smaller weight from both. Each step eliminates a positive weight. Let $k_0$ be the sum of the amounts subtracted, counting one copy per step. The four incident diagonals at each step sum to at least $1-\max_i d_i$, proving the bound involving $L$.
+
+Every pair is disjoint from at most one of the two pairs used in any step, since there are only five vertices. Thus for any pair the total removed weight on pairs disjoint from it is at most $k_0$. The removed weights have sum $2k_0$ and contribute at most $k_0^2$ among themselves to $M$ by double counting. Their interactions with the remaining weights contribute at most $k_0(Q-2k_0)$. The remaining pairs have intersecting support, proving the first bound. Hence $M\le Q^2/4$. Multiplying $D_3$ by the diagonal sum gives $D_3\ge4D_4$. By \eqref{eq:cost},
+\[
+ K\le W^2/4+(1-W/2)D_2-3D_2^2/4+D_4-D_3 ,
+\]
+which proves the last assertion.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:main}\textup{(ii)} for $c>T$]
+For $T>0$ normalize to trace one. Since $d=a+b+c-1-e\ge b+c-1>b$, all five magnitudes exceed one, and $W>2$. We have $p(1)<0$ and
+\[
+ \frac{p'(1)}{p(1)}
+ =-\frac1{a-1}-\frac1{b-1}-\frac1{c-1}+\frac1{1+d}+\frac1{1+e}<0 ,
+\]
+by comparing the last two terms to those involving $b,c$. Consequently
+\begin{equation}\label{eq:positive}
+ 0<p'(1)=1-W-H+K .
+\end{equation}
+If a realization exists, \cref{lem:matching} yields $K\le W^2/4$. Suppose $H<0$ and set $\epsilon=1-\max_i d_i$. Since $(\max_i d_i)^2\le\sum_i d_i^2\le\max_i d_i$, we have $\epsilon/2\le D_2\le\epsilon$. By \eqref{eq:cost}, $L<D_2$, so $\epsilon>0$ and $u=L/\epsilon<1$. Now $k_0\le u<1<Q/2$ in \cref{lem:matching}, giving $M\le u(Q-u)$. Hence
+\begin{align*}
+ K-W+1-H
+ &\le (1-u)(1+u-Q)+(2-Q)D_2-D_3+D_4-H\\
+ &\le -(1-u)^2+(\epsilon-D_2)(1-u)-D_2^2<0 .
+\end{align*}
+The second line uses $Q\ge2+D_2$, $-H\le D_2-u\epsilon\le\epsilon(1-u)$ and $\epsilon-D_2\le D_2$. This contradicts \eqref{eq:positive}. Scaling back proves necessity of \eqref{eq:three} for $T>0$. At $T=0$ all diagonal entries vanish, so $H$ is the total triangle weight and $E\le M\le W^2/4$ by the same removal argument.
+
+For sufficiency use the original trace. We have $W>0$ since $c>T$ and $p(T)<0$ since $d\ge b+c-T>b$. The nonnegative matrix
+\begin{equation}\label{eq:threeMatrix}
+ \begin{pmatrix}
+ 0&1&0&0&0\\
+ W/2&0&1&0&0\\
+ H&0&0&1&0\\
+ W^2/4-E+TH&0&W/2&0&1\\
+ -p(T)&0&0&0&T
+ \end{pmatrix}
+\end{equation}
+has polynomial $(x-T)(x^4-Wx^2-Hx+E-TH)+p(T)=p(x)$. In fact each cycle consists of successive forward steps and one returning arc, since the first backward step from a traversal starting at the least vertex must close the cycle. In the leading block only the two pairs can occur disjointly, giving the positive term $W^2/4$ in its constant coefficient.
+\end{proof}
+
+\section{Two positive entries}
+
+Consider the following sufficient condition on the coefficients for any $T\ge0$. Take $q,w,N\ge0$ satisfying
+\begin{equation}\label{eq:test}
+\begin{split}
+ q+w+N&=W,\qquad Tq\le H,\\
+ E-TH&\le N(W-N)-T^2q,\\
+ p(T)&\le q(H-Tq+TN-T^3).
+\end{split}
+\end{equation}
+Put
+\[
+ B=N(W-N)-T^2q-E+TH,\qquad C=q(H-Tq+TN-T^3)-p(T).
+\]
+The required nonnegative matrix is
+\begin{equation}\label{eq:twoMatrix}
+ \begin{pmatrix}
+ T&1&0&0&0\\
+ q&0&1&0&0\\
+ 0&w&0&1&0\\
+ 0&0&0&0&1\\
+ C&B&H-Tq&N&0
+ \end{pmatrix}.
+\end{equation}
+The cycle expansion gives the polynomial
+\begin{equation}\label{eq:model}
+ (x^2-Tx-q)(x^3-Nx-H+Tq)-w(x-T)(x^2-N)-B(x-T)-C .
+\end{equation}
+Indeed the pair $23$ leaves only $45$ as a possible disjoint cycle, and the arcs of weights $B,C$ give cycles of lengths four and five. Without the last two terms in \eqref{eq:model} the polynomial agrees with $p$ down through $x^2$, the excess linear coefficient is $B$, and the excess value at $T$ is $C$. This proves sufficiency.
+
+We will show that \eqref{eq:test} is also necessary when the list is $a,b,-c,-d,-e$ as in \cref{thm:main}\textup{(iii)} with $c+d>a$. In this case $c>0$ since $d\le a$. First consider $T>0$. Dividing the list by $T$ divides any realizing matrix by the same factor. In \eqref{eq:test} the parameters $q,w,N$ scale by $T^{-2}$ and the inequalities are homogeneous with this scaling.
+
+Necessity of \eqref{eq:test} for $T>0$ will imply its necessity at zero trace by adding $\varepsilon I$ to a realizing matrix and taking $\varepsilon\downarrow0$. For sufficiently small $\varepsilon>0$ the signs are unchanged and $c+d-a$ decreases by only $3\varepsilon$. The parameters for the shifted lists, in their original scales, are bounded by their sum $W$ for those lists. A convergent subsequence gives \eqref{eq:test} by continuity. At trace zero $p(0)>0$, so $H>0$ is necessary and we can take $q=W-N,w=0$ to maximize $qH$ at fixed $N$. This leaves $0\le N\le L_0$ and $N(W-N)\ge E$. The choice of $N$ in the theorem maximizes the quadratic on this interval, proving the stated zero-trace rule.
+
+\subsection{Normalization and the division into ranges}
+
+Set $T=1$ and use \eqref{eq:norm}. The trace gives $b=e+1+c+d-a>e+1$ and $c>a-d\ge b-e>1$. Hence $b>2$, $W>5$ and $P>0$. We also have
+\begin{equation}\label{eq:H}
+ H\ge W-1=2U .
+\end{equation}
+To see this, join $(2,2,1,1,1)$ to $(a,b,c,d,e)$ by a straight segment in the five magnitudes. Each magnitude is nondecreasing and the sum of the first two rates equals the sum of the other three rates by the trace. In the derivative of $H-W+1$ the first two rates have weights $r(r-1)$ at magnitude $r$ and the last three are subtracted with weights $r(r+1)$. The smallest weight on the first side dominates the largest on the other side since $b\ge e+1$ throughout the segment. The quantity starts at zero, proving \eqref{eq:H}.
+
+For $q,w,N\ge0$ with $q+w+N=W$, $q\le H$, define
+\begin{equation}\label{eq:candidate}
+ K_* = N(W-N)-q,\qquad P_* = q(H-q+N-1).
+\end{equation}
+We need $K\le K_*$ and $P\le P_*$. Write $\ell=b(b-1)$. For real $r$ the identity
+\begin{equation}\label{eq:subtract}
+ \begin{split}
+ p(x)&-(x^2-x-r)(x^3-(W-r)x-H+r)\\
+ &=\bigl(K-r(2U-r)\bigr)(x-1)+P-r(H+2U-2r)
+ \end{split}
+\end{equation}
+follows by expansion. At $r=\ell$, subtract its value at $1-b$ from that at $b$. Since $p(b)=0>p(1-b)$ we have
+\begin{equation}\label{eq:strict}
+ K>\ell(2U-\ell).
+\end{equation}
+
+If $\ell\le U$ and $K\le U^2$, take $r=U$. The negative root of $x^2-x-U$ is at most $1-b<-e$. At this point $p$ is negative and the first term on the right of \eqref{eq:subtract} is nonnegative. Thus $P<UH$ and \eqref{eq:candidate} works with $q=U,w=0,N=W-U$. We next derive a necessary condition for $\ell\ge U$ and then evaluate a maximum that covers the remaining decision.
+
+\section{The sign partition}
+
+Assume in this section that $\ell\ge U$. Suppose a nonnegative matrix $A$ realizes the list. It is irreducible. Otherwise a permutation into irreducible diagonal blocks would require a positive eigenvalue in each block, since zero is absent. The two positive roots would be in separate blocks, and a block carrying at least two negative roots would have negative trace by $c+d>a$. This is impossible. In particular $a>b$ by simplicity of the Perron root.
+
+A real eigenvector for $b$ has both signs. Each sign occurs at least twice, since $b>1$ exceeds every diagonal entry and all off-diagonal entries are nonnegative. Partition the indices into two parts of sizes two and three according to sign, adjoining a possible zero coordinate to one part of size two. On each part the principal block applied to the absolute values of the restricted eigenvector dominates $b$ times that vector, by the signs on the opposite part. Both block radii are at least $b$.
+
+Let the traces of the two blocks be $s=1-t,t$, and their characteristic polynomials be
+\begin{equation}\label{eq:blocks}
+ x^2-sx-M,\qquad x^3-tx^2-vx-D .
+\end{equation}
+The first polynomial is nonpositive at $b$ because the second root is at most $s-b<b$. The second polynomial is also nonpositive there. A nonreal pair contributes a positive quadratic, and a second real root at least $b$ would give trace at least $b$ by the modulus bound on the third root. Thus
+\begin{equation}\label{eq:rho}
+ M\ge b(b-s)=\ell+bt,\qquad D\ge b(b^2-tb-v).
+\end{equation}
+
+Call a cycle crossing if it meets both parts. For this section put
+\begin{equation}\label{eq:signparams}
+ \alpha=2(\ell-U)\ge0,\quad q=M-bt=\ell+j,\quad
+ w=\sum_{\text{crossing pairs }ij}w_{ij},\quad N=W-q-w .
+\end{equation}
+Here $j\ge0$ by \eqref{eq:rho}. The coefficient of $x^3$ gives
+\begin{equation}\label{eq:v}
+ v=W+st-M-w=N-t(b-s),\qquad N=\ell+1-\alpha-j-w .
+\end{equation}
+Let $B$ be the sum of pair weights in the triple. Then $B=v+e_2$, where $e_2$ is the sum of the three pair products of the diagonal entries in the triple. Since $e_2\le t^2/3$ and $b>2$, we have $v\le B\le N\le\ell+1$. These choices have $q,w,N\ge0$.
+
+\begin{lemma}\label{lem:compare}
+For the parameters in \eqref{eq:signparams}, define $K_*,P_*$ by \eqref{eq:candidate}. Then
+\[
+ K\le K_*,\qquad P+bK\le P_*+bK_*,
+ \qquad \alpha+2j+w+(3b-2)t<1 .
+\]
+\end{lemma}
+\begin{proof}
+We compare the affine function
+\begin{equation}\label{eq:compare}
+ P+(X-1)K-qH=XE+F-(X+q)H
+\end{equation}
+with its value for \eqref{eq:twoMatrix} at $T=1$ with both slacks set to zero. We compare slopes and values at $X=b+1$. For purposes of computing individual contributions in \eqref{eq:compare}, use $W=-[x^3]p$ and $H=W-[x^2]p$, where the brackets extract coefficients.
+
+The product of the blocks in \eqref{eq:blocks} gives all terms without a crossing cycle. It contributes
+\begin{equation}\label{eq:blockvalue}
+ XMv-(X+q)(sM+tv-st)-(X-b)tD .
+\end{equation}
+Indeed the product contributes $sM+tv-st+D$ to $H$, and the coefficient of $D$ in \eqref{eq:compare} is $Xs+M-X-q=-(X-b)t$. We may replace $D$ by its lower bound in \eqref{eq:rho} for upper bounds on both slope and value. In the comparison matrix the block product in \eqref{eq:model} contributes $XqN-(X+q)q$, and the remaining term $-w(x-1)(x^2-N)$ contributes $w(X-1)N$.
+
+Consider a crossing pair joining vertices of diagonal entries $u,z$ in the first and second parts, respectively. Write $i=s-u$ for the other diagonal in the first part and $j_1,j_2$ for the other two diagonals in the triple, with $L=j_1+j_2=t-z$. Let $B_z$ be the weight of the pair between those latter two vertices. The subscript $z$ indexes a vertex even when diagonal entries coincide. Per unit weight of the crossing pair, its contribution alone and with its possible disjoint internal partner is
+\begin{equation}\label{eq:cross}
+ \begin{split}
+ &-X(iL+j_1j_2)+ij_1j_2-(X+q)(u+z)+(X-i)B_z\\
+ &\hspace{20mm}\le (X-s)v-(X-s)(B-B_z).
+ \end{split}
+\end{equation}
+In fact $B=v+zL+j_1j_2$, so the difference of the first line and the bound is
+\[
+ u(v-X-q)+(X-i)zL-(X+q)z-XiL-u(B-B_z).
+\]
+This is nonpositive for $X\ge b+1$ since $v\le q+1$ and $L\le1$. Thus the slope inequality holds as well.
+
+A crossing triangle, including its possible disjoint pair $ij$, contributes per unit triangle weight
+\begin{equation}\label{eq:triangle}
+ w_{ij}-d_i d_j-X(1-d_i-d_j)-q .
+\end{equation}
+This has nonpositive slope. We return to its value at $b+1$ after bounding $w$. Four- and five-cycles contribute nonpositively both in slope and in value. The only terms left are products of disjoint crossing pairs. Each multiplier is $X$ minus the unused diagonal. The sum of the products before multiplication is at most $w^2/4$, by grouping the pairs at the two vertices of the first part.
+
+For the algebraic comparison define
+\begin{align*}
+ \Delta(X)={}&XMv-(X+q)(sM+tv-st)-(X-b)tb(b^2-tb-v)\\
+ &{}-XqN+(X+q)q+w[(X-s)v-(X-1)N].
+\end{align*}
+This uses \eqref{eq:blockvalue} and the first term of the bound in \eqref{eq:cross}, subtracting the comparison value. Substituting $M=\ell+j+bt$ and \eqref{eq:v} and collecting terms gives
+\begin{equation}\label{eq:gap}
+ \begin{split}
+ \Delta(X)=t\big[&-(X-b)(2b-1)\big(\alpha+(b-2)t+t^2\big)\\
+ &+j\big(-(X-b)(3b-3+t)+(b-2)t+t^2+\alpha+2j\big)\\
+ &+w\big(-(X-b)(3b-2+t)+b-(2b-2)t-\alpha-t^2-w\big)\big].
+ \end{split}
+\end{equation}
+
+Using first the slope comparison and dropping the last term in \eqref{eq:cross}, we obtain
+\begin{align*}
+ K\le K_*+w^2/4-t\big[&(2b-1)(\alpha+(b-2)t+t^2)\\
+ &+(3b-3+t)j+(3b-2+t)w\big].
+\end{align*}
+Since
+\[
+ K_*-\ell(2U-\ell)=-j(\alpha+j)+w(1-\alpha-2j-w),
+\]
+the strict inequality \eqref{eq:strict} forces $w>0$ and
+\begin{equation}\label{eq:rough}
+ \alpha+2j+3w/4+(3b-2)t<1.
+\end{equation}
+By \eqref{eq:v} this gives $v>\ell-w/4$, hence $B\ge v>w$ because $w<4/3$ and $\ell>2$.
+
+We now remove the loss $w^2/4$. Let $w_z$ be the total crossing pair weight incident with the vertex of diagonal $z$ in the triple. Disjoint crossing pairs meet different such vertices. The sum of their products is at most $w(w-\max_z w_z)$, since at least one of the two pairs meets a vertex outside a fixed maximizing group. On the other hand
+\[
+ \sum_z w_z(B-B_z)\ge B(w-\max_z w_z)
+\]
+since $\sum_z B_z=B$. Thus the last term of \eqref{eq:cross} absorbs all the disjoint crossing products in the slope comparison. This yields $K\le K_*$ and improves \eqref{eq:rough} by replacing $3w/4$ with $w$. In particular $w<1$, $s>3/4$ and $B\ge v>\ell$.
+
+At $X=b+1$ we have $(X-s)B\ge bB>Xw$, so the same absorption works for values. In \eqref{eq:triangle} a complementary crossing pair has weight at most $w<1<q$. A pair inside the triple has weight at most $B\le\ell+1$ and diagonal sum at most $t$, giving an upper bound $1-Xs<0$. A pair from the first part cannot complement a crossing triangle. Finally \eqref{eq:gap} is nonpositive at $X=b+1$. Indeed the multiplier of $j$ inside the brackets is bounded above by $-(3b-3)+(b-2)+1+1=3-2b$, and the multiplier of $w$ is at most $2-2b$. This proves the value comparison and the lemma.
+\end{proof}
+
+By the strict bound in \cref{lem:compare}, $q=\ell+j<R$, so $q\le H$ by \eqref{eq:H}. With $q$ fixed, at $w=0$ the value of $K_*$ would be $q(2U-q)\le\ell(2U-\ell)<K$, since $q\ge\ell\ge U$. Decrease $w$ to some $w'\ge0$ for which the new $K_*$ equals $K$, increasing $N$ by $w-w'$. Such a point exists by continuity. The drop in $K_*$ is
+\[
+ K_*-K=(w-w')(1-\alpha-2j-w-w')\le w-w' .
+\]
+The increase in $P_*$ is $q(w-w')\ge b(K_*-K)$ since $q\ge b(b-1)>b$. By \cref{lem:compare} the adjusted parameters satisfy both required inequalities.
+
+\subsection{A necessary condition below the threshold}
+
+Continue with a realizable list in case (iii), $c+d>a$, $T=1$. Suppose $\eta\ge0$ and $\ell>U$. Put
+\[
+ r=U+\sqrt{\eta},\qquad h=R-r .
+\]
+By \eqref{eq:strict}, $(\ell-U)^2>\eta$, so $\ell>r$. The sign partition gave parameters with $r<\ell\le q<R$ and $K\le K_*$, $P\le P_*$. Thus $h>0$, $\eta<1/4$ and
+\[
+ (N-R)^2\le\Lambda-q,\qquad
+ \Lambda=U+1/4+\eta<R,\qquad \Lambda-r=h^2 .
+\]
+Set $u=\sqrt{\Lambda-q}$. Then $0\le u<h$. Increasing $N$ to $R+u$ in the upper bound on $P$ gives
+\[
+ P\le q(H-q+R+u-1)=f(u).
+\]
+On the other hand $K=r(2U-r)$. The positive root $\beta$ of $x^2-x-r$ lies in $(1,b)$, since $r<\ell$. Hence $p(\beta)>0$. At $\beta$, \eqref{eq:subtract} gives
+\[
+ P>r(H+2U-2r)=f(h).
+\]
+Therefore $f'(h)<0$ by the strict concavity verified just below. This is the strict squared comparison in \eqref{eq:decision}.
+
+\section{Evaluation of the cycle maximum}
+
+We now lift the assumption on the signs and reality of the roots. We keep trace one, $R=W/2$, $U=R-1/2$, $K=E-H$ and $P=p(1)=K+F$. Write
+\[
+ \mathcal B(x)=x^5-x^4-Wx^3+(W-H)x^2+Ex,\qquad p(x)=\mathcal B(x)+F .
+\]
+We call $\mathcal B$ the prefix and denote the set of constants $F$ for which $p$ has a nonnegative realization by $\mathcal C(\mathcal B)$.
+
+\subsection{The relaxation and the sparse pattern}
+
+We give the polynomial form of Fathi's relaxation \cite[Section~3, equations (3.1)--(3.4)]{Fathi}. Choose a nonnegative diagonal $d$ of sum one and put $d_*=\max_i d_i$. For each pair $e=\{i,j\}$ take a nonnegative weight $w_e$ and a nonnegative number $\tau_e$ for the total weight of triangles on its complement. Take $y\ge0$ for the total four-cycle weight. All these weights are formal variables, with no constraint that they arise from a common system of arcs. For disjoint pairs $e,f$, let $r(e,f)$ be the remaining vertex. Form the polynomial
+\begin{equation}\label{eq:relax}
+\begin{split}
+ \pi(x)={}&\prod_i(x-d_i)-\sum_e w_e\prod_{i\notin e}(x-d_i)
+ -\sum_{e=\{i,j\}}\tau_e(x-d_i)(x-d_j)\\
+ &{}-y(x-d_*)+\sum_{\{e,f\}\,:\,e\cap f=\varnothing}
+ w_e w_f(x-d_{r(e,f)})+\sum_e w_e\tau_e .
+\end{split}
+\end{equation}
+Each disjoint pair of pairs is counted once. Impose that $\pi-\mathcal B$ be constant and write $\Gamma(\mathcal B)$ for the maximum of $\pi(0)$ if the constraints are feasible. This is the joint maximum in \cite[Theorem~1.1]{Fathi}. Indeed the three constraints equate the coefficients of $x^3,x^2,x$, or equivalently the second, third and fourth power sums. For $e=\{i,j\}$ put $h_e=d_i+d_j$ and $c_e=d_i^2+d_i d_j+d_j^2$. With $Q,M$ as in the cycle expansion, Newton's identities applied to \eqref{eq:relax} give
+\begin{align*}
+ s_2&=\sum_i d_i^2+2Q,\qquad
+ s_3=\sum_i d_i^3+3\sum_e(h_e w_e+\tau_e),\\
+ s_4&=\sum_i d_i^4+4\sum_e\big(c_e w_e+(1-h_e)\tau_e\big)
+        +2Q^2-4M+4y .
+\end{align*}
+These are the constraints of \cite[equations (3.1)--(3.2)]{Fathi}. Expanding the constant gives the objective of \cite[equation (3.3)]{Fathi}. The set is compact when nonempty. The successive coefficients bound the nonnegative sums $\sum_e w_e$, $\sum_e\tau_e$ and $y$ in that order, and all constraints are closed.
+
+For any realizing matrix the corresponding weights give the prescribed prefix by the cycle expansion. Replacing the omitted diagonal of each four-cycle by $d_*$ and dropping the five-cycles can only increase the constant, as in \cite[Lemma~3.1]{Fathi}. Thus $F\le\Gamma(\mathcal B)$. Fathi's Theorem~1.1 states $\mathcal C(\mathcal B)=(-\infty,\Gamma(\mathcal B)]$ for every feasible prefix. We will establish this equality directly in the range below.
+
+For comparison, define
+\begin{equation}\label{eq:sparse}
+ \sigma(\mathcal B)=-K+\max q(H-q+N-1)
+\end{equation}
+over $q,w,N\ge0$ with $q+w+N=W$, $q\le H$ and $N(W-N)-q\ge K$, using $-\infty$ for an empty maximum. When nonempty the domain is compact. By \eqref{eq:model}, $(-\infty,\sigma(\mathcal B)]$ is exactly the set of constants available from the pattern \eqref{eq:twoMatrix} at trace one, with the empty ray understood if $\sigma=-\infty$. Indeed the coefficient of $x$ fixes $B$ in that matrix, and its entry $C$ permits any decrease of the constant. In particular $\sigma\le\Gamma$ whenever $\Gamma$ is defined.
+
+\subsection{A region with an explicit maximum}
+
+Use $\Lambda,\eta,f$ from \eqref{eq:norm}, which depend only on the prefix. Put $m_0=H+R-1-2\Lambda$. Whenever $W\ge5$, $H\ge W-1$ and $\eta<1/4$, we have $\Lambda<R$ and $m_0>U-3/2\ge1/2$. Consequently
+\begin{equation}\label{eq:concave}
+ f'(u)=\Lambda-2m_0u-3u^2-4u^3,\qquad
+ -f''(u)=12(u+1/4)^2+2m_0-3/4>0
+\end{equation}
+on the entire real line. When $0\le\eta<1/4$, set $r=U+\sqrt{\eta}$ and $h=R-r$. Then
+\begin{equation}\label{eq:edge}
+ f'(h)=r-2h(H+2U-3r)
+      =2\sqrt{\eta}(H-U+2)-(H-2U+6\eta).
+\end{equation}
+Both terms in the final difference are nonnegative. This proves the equivalence between $f'(h)<0$ and the strict squared comparison used above. When $\eta<0$ that comparison holds automatically.
+
+\begin{theorem}\label{thm:ceiling}
+Suppose $W\ge5$ and $H\ge W-1$. If $\Lambda<0$, the relaxation is infeasible. If
+\begin{equation}\label{eq:region}
+ \Lambda\ge0,\qquad \eta<1/4,\qquad
+ 4\eta(H-U+2)^2\le(H-2U+6\eta)^2 ,
+\end{equation}
+then
+\begin{equation}\label{eq:gamma}
+ \Gamma(\mathcal B)=\sigma(\mathcal B)=-K+\max_{u\in\mathbb R} f(u),
+ \qquad \mathcal C(\mathcal B)=(-\infty,\Gamma(\mathcal B)] .
+\end{equation}
+The maximizer is the unique real root of $4u^3+3u^2+2m_0u-\Lambda=0$. In particular this formula applies throughout $U^2\le K\le R^2$.
+\end{theorem}
+
+Identities \eqref{eq:cost} apply to \eqref{eq:relax}, with the triangle weights grouped by complementary pair and $y$ in place of the sum of four-cycle weights. The proof of \cref{lem:matching} uses only these coefficients and nonnegative weights, so $K\le R^2$ is necessary even for formal data.
+
+Assume \eqref{eq:region}. By \eqref{eq:concave} the unique maximizer $u_*$ belongs to $[0,\sqrt{\Lambda}]$, since $f'(0)=\Lambda$ and $f'(\sqrt{\Lambda})\le0$. If $\eta\ge0$, then $u_*\le h$ by \eqref{eq:edge}. Put
+\[
+ N=R+u_*,\qquad J=N(W-N)-K=\Lambda-u_*^2 .
+\]
+We have $0\le J\le\Lambda<R\le H$. Also
+\[
+ J-(W-N)=\eta-(u_*-1/2)^2\le0,
+\]
+using $u_*\le h=1/2-\sqrt{\eta}$ when $\eta\ge0$. Thus $q=J$ and $w=W-N-J$ are allowed in \eqref{eq:sparse}. The constant $-K+f(u_*)$ is realized by \eqref{eq:twoMatrix} with both slacks zero. To obtain both equalities in \eqref{eq:gamma} it suffices to show for every feasible formal polynomial, with $P=\pi(1)=K+\pi(0)$, that
+\begin{equation}\label{eq:max}
+ P\le f(u_*)=J(H+N-1-J).
+\end{equation}
+
+\subsection{Choice of the slope}
+
+For this $N,J$ set
+\[
+ m=H+N-1-2J,\qquad X=m+1,\qquad D=1-\frac1{4m}.
+\]
+Here $m=m_0+u_*+2u_*^2\ge m_0>1/2$. Stationarity gives $2m(N-R)=J$, including when $\Lambda=0$. Thus
+\begin{equation}\label{eq:slopes}
+ N=R+J/(2m),\qquad 2DJ=H+R-X .
+\end{equation}
+If $J>m$, then $N>U+1$ and $J\le W-N<U$. This gives $m=H+N-1-2J>U$, a contradiction. Hence $J\le m$, so
+\[
+ 2m-1/2=2Dm\ge 2DJ\ge3U-m-1/2,\qquad m\ge U\ge2.
+\]
+It is enough to show the supporting inequality
+\begin{equation}\label{eq:tangent}
+ G:=P+m(K-R^2)\le DJ^2 ,
+\end{equation}
+because $J(H+N-1-J)+m(K-R^2)=J^2-m(N-R)^2=DJ^2$.
+
+\subsection{Reduction to pairs}
+
+In \eqref{eq:relax} retain just the pairs and all diagonal factors, using subscript zero for the resulting polynomial and quantities derived from it. The values of $W,R$ are unchanged. Define
+\[
+ \gamma=\max\bigl(0,\max_{i<j}\{w_{ij}-d_i d_j-X(1-d_i-d_j)\}\bigr).
+\]
+In $P+mK$ a triangle with complementary pair $ij$ has multiplier
+\[
+ w_{ij}-(1-d_i)(1-d_j)-m(1-d_i-d_j)
+ = w_{ij}-d_i d_j-X(1-d_i-d_j).
+\]
+This includes its product with the complementary pair. The four-cycle term is $(d_*-X)y\le0$ and there is no five-cycle term. Since $H-H_0$ is the total triangle weight, we have
+\begin{equation}\label{eq:formal}
+ G\le G_0+\gamma(H-H_0),\qquad G_0=P_0+m(K_0-R^2).
+\end{equation}
+We now bound the polynomial on the right, regarding the nonnegative pair weights as variables of fixed sum $W+D_2$. A collection of disjoint pairs is called a matching.
+
+For $\gamma=0$, transfer weight between any two incident pairs until one weight vanishes, choosing the endpoint which does not decrease $G_0$. The expression is affine under this transfer since incident pairs have no product term. Iteration leaves a matching. For $\gamma>0$, label a maximizing pair $12$ and keep its weight fixed. Apply the same transfers among the other pairs, using affinity of the right side of \eqref{eq:formal} with $\gamma$ held fixed. This leaves a matching among those other pairs. We need only keep
+\[
+ \gamma=w_{12}-d_1d_2-X(1-d_1-d_2)\ge0 .
+\]
+In bounding this polynomial we no longer require that $12$ maximize the defining expression or that $H-H_0$ be nonnegative.
+
+Here call a pair crossing if exactly one endpoint belongs to $\{1,2\}$. If two crossing pairs remain we may label them $13,24$. Change both weights by $\varepsilon$ and $w_{12}$ by $-2\varepsilon$, varying $\gamma$ with $w_{12}$. The quadratic coefficient in $\varepsilon$ on the right of \eqref{eq:formal} is
+\[
+ X-d_5+2(d_3+d_4-d_1-d_2)\ge X-2+d_5>0 .
+\]
+The first part comes from the pair product and the second from $-\gamma H_0$. Take a maximizing endpoint subject to nonnegative weights and $\gamma\ge0$. Either $\gamma=0$, when we can reduce to a matching as above, or at most one crossing pair remains.
+
+\subsection{The matching estimate}
+
+Use two disjoint pairs, allowing zero weights, and a singleton. Call the sums of the two diagonals on each pair $u,w$. Put $z=u+w$, $e=1-z$, $L=uw+ez$. The polynomial factors as
+\[
+ p_0(x)=(x^2-ux-A)(x^2-wx-B)(x-e),\qquad A+B=2R+L ,
+\]
+where $A,B$ are the weights less the products of the endpoint diagonals and can be negative. Expansion gives
+\begin{align*}
+ H_0&=uA+wB-L+uwe,\\
+ P_0+mK_0&=(m+z)AB-X e(uB+wA)-X H_0 .
+\end{align*}
+Put $C=R+L/2$. Completing the square in $(A-B)/2$ bounds the last expression by
+\[
+ (m+z)C^2-Xz((2-z)C-uw-e)
+ +\frac{X^2 z^2(z^2-4uw)}{4(m+z)} .
+\]
+At fixed $z$ its derivative in $uw$ is
+\[
+ (m+z)C+Xz^2/2-X^2 z^2/(m+z)>0
+\]
+since $Xz\le m+z$ and $C\ge5/2$. Setting $uw=z^2/4$ and subtracting $mR^2$ gives
+\begin{align*}
+ G_0&\le z\big[R^2-(2-2z+3z^2/4)R+(1-z+3z^2/8)^2-mB_0\big],\\
+ B_0&=(1-z/4)R-1+7z/4-9z^2/8+15z^3/64 .
+\end{align*}
+For $a_0=3R/4-3/8$,
+\[
+ B_0-a_0=(1-z)(R-5/2)/4+9z(1-z)/8+15z^3/64\ge0 .
+\]
+The terms in brackets independent of $m$ sum to at most $R^2-3R/4+1$ since $0\le z\le1$. Also
+\[
+ R^2-3R/4+1-(3R-2)a_0+a_0^2
+ =-11(R-5/2)^2/16-17(R-5/2)/8-5/8<0 .
+\]
+Writing $y_+=\max(y,0)$ and maximizing a quadratic over nonnegative arguments gives
+\[
+ G_0\le z[a_0(3R-2-m)-a_0^2]\le(3R-2-m)_+^2/4\le DJ^2 ,
+\]
+where $2DJ=H+R-X\ge3R-2-m$ and $0<D<1$. This treats the case $\gamma=0$.
+
+\subsection{One crossing pair or none}
+
+Relabel so that the possible crossing pair is $23$ and the other pair besides $12$ is $45$. Use diagonal entries $s-u,u,z$ at $1,2,3$, respectively, and put $l=d_4+d_5$ and $t=1-s=z+l$. In this calculation write
+\[
+ k=w_{12}-d_1d_2=\gamma+Xt,\qquad h=w_{23},\qquad
+ n=w_{45}-d_4d_5=W+st+zl-k-h .
+\]
+The formula for $n$ uses the fixed weight sum. We have
+\[
+ p_0(x)=\big((x^2-sx-k)(x-z)-h(x-s+u)\big)(x^2-lx-n).
+\]
+Substituting into the right side of \eqref{eq:formal} gives
+\begin{equation}\label{eq:crossing}
+\begin{split}
+ G_0+\gamma(H-H_0)&=B(k)+h[(X-s)n-k(X-l)+u(n+X(l-s)-k)],\\
+ B(k)&=m[k(2R-s^2-k)-R^2]+(k-Xt)[H+s(2R-2k-s^2)] .
+\end{split}
+\end{equation}
+At fixed $t,k,h,u$, the derivative of the bracket multiplying $h$ with respect to $z$ is
+\[
+ (X-s+u)(t-2z)-k-uX\le0
+\]
+since $0\le u\le s$ and $k\ge Xt$. Thus take $z=0$, then $u=0$ or $s$ by affinity. We enlarge the domain to all $k\ge Xt,h\ge0$, even when $n=W+st-k-h$ becomes negative. On each branch the quadratic coefficients of $k^2,h^2,kh$ are strictly negative, so a maximum exists.
+
+At $k=Xt$ the value of $\gamma$ is zero. Maximizing in $h$ gives either $h=0$ or
+\[
+ 2h=W+st-k-\frac{(X-t+u)k-uX(t-s)}{X-s+u}.
+\]
+The fraction is nonnegative since $(X-t+u)t-u(t-s)=(X-t)t+us\ge0$. Thus for a positive maximizing $h$ we have $n\ge0$. Taking $d_4=t,d_5=0$ then gives nonnegative pair weights, so the transfer to a matching and its estimate apply. For $u=s$ the quadratic coefficient along $k+h$ constant vanishes, so a maximum can be taken on $k=Xt$ or $h=0$. We still need to handle $h=0$ for arbitrary $k$ and an interior maximum with $u=0$.
+
+\subsection{The boundary without a crossing pair}
+
+Introduce
+\[
+ \alpha=m-J,\qquad \delta=(H-2R+1)/3\ge0 .
+\]
+By \eqref{eq:slopes},
+\[
+ R=m+1/2-\delta-2D\alpha/3,\qquad H=X-R+2DJ .
+\]
+The gap $DJ^2-B(k)$ is quadratic in $k$ with leading coefficient $m+2s>0$. We will use a bound valid for all real $k,\alpha$ when $m\ge2$, $0\le s\le1$ and $\delta\ge0$.
+
+Write $Q_0=-\operatorname{disc}_k(DJ^2-B(k))$, where the discriminant of $Ax^2+Bx+C$ is $B^2-4AC$. For clarity, the coefficients of $k$ and $1$ in the gap are
+\[
+ -m(2R-s^2)-Y-2sXt,\qquad DJ^2+mR^2+XtY,
+ \quad Y=H+s(2R-s^2).
+\]
+On substituting $J=m-\alpha$ and the above $R,H$, the leading coefficient of $Q_0$ as a quadratic in $\alpha$ is
+\[
+ \frac{4m-1}{9m^2}\big[(m-1)^2+ms(10-4s)+s^2+2s\big]>0 .
+\]
+Expanding the discriminant once more gives
+\begin{equation}\label{eq:noh}
+ \begin{split}
+ \operatorname{disc}_{\alpha} Q_0
+ ={}&-\frac{16s(m+2s)(4m-1)t}{9m}
+ \big[9\delta^2+3\delta(m^2-2ms+4m+3s^2-4s+1)\\
+ &\hspace{29mm}{}+(m+2)t\{m^2(2-s)+m(2s^2-5s+1)-s t^2\}\big] .
+ \end{split}
+\end{equation}
+The coefficient of $\delta$ in brackets is positive since $m\ge2$ and $0\le s\le1$. The expression in braces has coefficients
+\[
+ 2-s,\qquad 9-9s+2s^2,\qquad t(s^2-5s+10)
+\]
+in descending powers of $m-2$, all nonnegative. Thus \eqref{eq:noh} gives $Q_0\ge0$, proving $DJ^2\ge B(k)$.
+
+\subsection{The remaining interior maximum}
+
+With $z=u=0$, the expression to be bounded in \eqref{eq:crossing} is
+\begin{equation}\label{eq:objective}
+ B(k)+h[(m+t)(2R+st)-(2m+1)k-(m+t)h].
+\end{equation}
+We have $0\le\alpha\le m$. Put $g=W-N-J$. The bound $J\le W-N$ at the maximizer and the relations \eqref{eq:slopes} give
+\[
+ 0\le g=\frac{(m+2)\alpha}{3m}-\delta\le g_*:=\frac{(m+2)\alpha}{3m} .
+\]
+Use $v=n-N$ in place of $k$ and put $\beta=J-\gamma$. Since $n=W+st-k-h$,
+\[
+ \beta=h-g+v+mt+t^2,\qquad \gamma=m-\alpha-\beta .
+\]
+Substituting $R=g+J+J/(2m)$, $H=X-R+2DJ$ and $k=\gamma+Xt$ into $DJ^2$ minus \eqref{eq:objective} gives the gap
+\begin{equation}\label{eq:quadratic}
+ \begin{split}
+ L={}&mv^2+v\beta+\beta^2\\
+ &+t\big[(\alpha-g+v+t^2)(\alpha-g+\alpha/m-v+\gamma)\\
+ &\hspace{12mm}{}+h(2(\alpha-g+\alpha/m)-2v+\gamma-Xt)\big] .
+ \end{split}
+\end{equation}
+For $t=0$ this is nonnegative by completing the square. Assume $0<t\le1$. The leading coefficient in $v$ is $A=m+2-2t>0$. The minimum over all real $v$ for fixed $h$ is $Q(h)/(4A)$, where
+\[
+ Q(h)=-\operatorname{disc}_v L=Q_0+Q_1h+Q_2h^2.
+\]
+The constant term agrees with the preceding $Q_0$ since the change from $v$ to $k$ has slope $-1$ for fixed $h$. In particular $Q_0\ge0$ for $0\le g\le g_*$, since $\delta=g_*-g$ there. At an interior minimum of the gap we have $k>Xt,h>0$, so the minimizing $v$ is feasible also for nearby $h$ by continuity. Hence a negative interior minimum requires
+\begin{equation}\label{eq:bad}
+ Q_2>0,\qquad Q_1<0,\qquad \operatorname{disc}_h Q>0 .
+\end{equation}
+Indeed a strictly concave or nonconstant affine polynomial has no interior minimum, and a constant has value $Q_0\ge0$.
+
+To exclude \eqref{eq:bad} we give the coefficient calculations. From \eqref{eq:quadratic},
+\begin{align*}
+ Q_1={}&2t[2m^2(3-2t)+mt-t(5-4t)(1-t)]\\
+       &+2\alpha t(5-4t)(2+1/m)-2g[4m-1+2t(5-4t)],\\
+ Q_2={}&4m(1-t)+8t(1-t)-1 .
+\end{align*}
+Thus $Q_1$ is strictly positive at $g=0$ since $m\ge2$, and decreases linearly in $g$. Set
+\[
+ B_1=\frac{4Q_0Q_2-Q_1^2}{16t A}.
+\]
+Expanding with $Q_0$ as above and $\delta=g_*-g$ gives a quadratic in $g$ with leading coefficient $-4m+4t^2-8t+1<0$. Suppose $Q_2>0$ and $Q_1<0$. At the value of $g$ where $Q_1=0$, lying between zero and the current $g$, we have $B_1\ge0$ since $Q_0\ge0$ and $Q_2$ is independent of $g,\alpha$. By concavity it suffices to show $B_1\ge0$ at $g=g_*$.
+
+Along $g=g_*$ the coefficient $Q_1$ is affine in $\alpha$ with slope
+\[
+ -\frac{2(4m-1)(m+4t^2-5t+2)}{3m}<0 .
+\]
+At $\alpha=0$ it is positive. At the given $\alpha$ it is negative since increasing $g$ to $g_*$ only decreases $Q_1$. Thus at some intermediate $\alpha$ we have $Q_1=0$ and $B_1\ge0$. We show that $B_1$ increases along this edge for $0\le\alpha\le m$.
+
+In fact $B_1$ is quadratic in $\alpha$ along $g=g_*$. On substituting $g=(m+2)\alpha/(3m)$ and writing $i=m-2$, $s=1-t$, the derivative along this edge multiplied by $9m/(4m-1)$ at $\alpha=0,m$, respectively, is
+\begin{align*}
+ &(6s^2+3)i^2+(36s^2-18s+18)i+6s^4-12s^3+60s^2-42s+24,\\
+ &(6s^2+1)i^2+(44s^2-6s+6)i+6s^4-12s^3+74s^2-12s+8 .
+\end{align*}
+Both are positive. In each constant term subtract $6s^2(s-1)^2$, leaving a positive quadratic by its negative discriminant. The middle coefficients are positive by the same test. The derivative is affine, so it is positive throughout the interval. This proves $B_1\ge0$, contradicting the last inequality in \eqref{eq:bad}.
+
+All maxima in the enlarged domain therefore satisfy \eqref{eq:tangent}. This proves \eqref{eq:max} and completes the proof of \cref{thm:ceiling}.
+
+\subsection{The discriminant and the real-list decision}
+
+In the region \eqref{eq:region}, the comparison $P\le f(u_*)$ is equivalent to
+\begin{equation}\label{eq:discsign}
+ \operatorname{disc}_u(P-f(u))\le0 .
+\end{equation}
+Indeed $P-f$ is a strictly convex monic quartic by \eqref{eq:concave}. A repeated nonreal root would force a square $(u^2+u/2+c_0)^2$ by conjugacy and the cubic coefficient. The linear coefficient gives $c_0=-\Lambda\le0$, impossible for a quadratic with nonreal roots. Hence a zero discriminant means a double real root at the minimum, with both other roots simple. When the discriminant is nonzero, strict convexity allows either two simple real roots or none. The sign is negative in the former case and positive in the latter. In the product of squared differences each nonreal conjugate pair contributes one negative factor and the remaining factors group into positive products. This proves \eqref{eq:discsign} as a test for the comparison.
+
+We now finish \cref{thm:main}. In case (iii) with $c+d>a$ at trace one, $W>5$, $H\ge W-1$ and $P>0$. If $\ell\le U$ and $\eta\ge0$ the construction with $q=U$ applies. Otherwise any realization requires $\Lambda\ge0$ by \cref{lem:matching}. For $\eta<0$ the next two comparisons in \eqref{eq:decision} are automatic. For $\eta\ge0$ we have $\ell>U$, and the sign partition and \eqref{eq:edge} gave both strict comparisons. Thus every realization in this branch falls in \eqref{eq:region}. There \cref{thm:ceiling} and \eqref{eq:discsign} give precisely the last test, including equality. Conversely when all tests in \eqref{eq:decision} hold, the maximizing parameters in \cref{thm:ceiling} give \eqref{eq:test} with $C=f(u_*)-P\ge0$ in \eqref{eq:twoMatrix}. This proves the equivalence with \eqref{eq:test} at positive trace. The limiting argument at zero trace completes the proof.
+
+\section{Restriction to real roots}
+
+For a fixed trace-one prefix let $\mathcal D(\mathcal B)$ be the set of constants for which the roots are real and have the form $a,b,-c,-d,-e$ of \cref{thm:main}\textup{(iii)}, with $a\ge e$ and $c+d>a$. The exact scope of the sparse test is
+\begin{equation}\label{eq:slice}
+ \mathcal D(\mathcal B)\cap\mathcal C(\mathcal B)
+ =\mathcal D(\mathcal B)\cap(-\infty,\sigma(\mathcal B)] .
+\end{equation}
+This follows from \cref{thm:main} and the definition of $\sigma$. For feasible prefixes, Fathi's Theorem~1.1 identifies the left side with $\mathcal D(\mathcal B)\cap(-\infty,\Gamma(\mathcal B)]$. The restriction in \eqref{eq:slice} is essential.
+
+\begin{proposition}\label{prop:strict}
+There are trace-one prefixes with $\mathcal D(\mathcal B)\cap\mathcal C(\mathcal B)\ne\varnothing$ and $K<U^2$ for which an actual nonnegative matrix attains a constant strictly greater than $\sigma(\mathcal B)$. In particular $\sigma(\mathcal B)<\Gamma(\mathcal B)$. The difference $U^2-K$ can be arbitrarily small and positive.
+\end{proposition}
+\begin{proof}
+For $0<v<1$ and small $\xi>0$ take the list
+\[
+ 3+v+\xi,\quad 3+\xi,\quad -(1+v+2\xi),\quad -2,\quad -2 .
+\]
+The trace is one and $c+d-a=\xi$ when $2\xi<1-v$. Define
+\[
+ D=(H-2U)/4,\qquad q=U+D,\qquad N=W-q,\qquad
+ y_0=qN-q-K .
+\]
+For any competing parameters $q',w',N'$ in \eqref{eq:sparse} we have
+\[
+ q'(H-q'+N'-1)\le q'(H+2U-2q')\le 2q^2 ,
+\]
+with equality at $q'=q$, $w'=0$, $N'=N$ when this is feasible.
+
+To check strict inequalities, first set $\xi=0$ and put $\delta=v(v+4)/4$. Expanding the power sums and using $p(1)$ gives
+\begin{align*}
+ U&=6+2\delta,\qquad D=\delta,\qquad q=6+3\delta,\qquad N=7+\delta,\\
+ U^2-K&=4\delta^2,\qquad y_0=3\delta^2,\qquad 2q^2-P=18\delta^2 .
+\end{align*}
+For example $p(3)=p(-2)=0$ gives $K=6(2U-6)$ by \eqref{eq:subtract}. Thus $q,N,H-q,y_0,2q^2-P,U^2-K$ are all positive. They stay positive for sufficiently small $\xi>0$. In particular the list is realizable by \eqref{eq:twoMatrix} and $\sigma=2q^2-K$.
+
+At the same prefix consider a matrix with diagonal $(s,0,0,0,t)$, $s=1-t$, unit superdiagonal and the only other entries
+\[
+ A_{21}=q,\qquad A_{54}=n=W+st-q,\qquad
+ A_{53}=z=H-sq-tn+st,\qquad A_{52}=y=qn+sz-E .
+\]
+At $t=0$ these weights are $q,N,H-q,y_0$, so they remain positive for small $t>0$. Its polynomial is
+\[
+ (x^2-sx-q)(x^3-tx^2-nx-z)-y(x-s).
+\]
+Expansion gives the same prefix. Its value at one is $P(t)=(t-q)(s-n-z)-ty$. We have $P(0)=2q^2$, $n'(0)=1$ and $z'(0)=q-N+1$, giving
+\[
+ P'(0)=2qD-y_0 .
+\]
+At $\xi=0$ this derivative is $12\delta+3\delta^2>0$, hence it stays positive for sufficiently small $\xi>0$. It follows that $P(t)-K>\sigma$ for small positive $t$. Taking $v\downarrow0$ with $\xi\in(0,v)$ sufficiently small at each step gives $U^2-K\to0$ by continuity.
+\end{proof}
+
+\subsection{Boundary comparisons}
+
+Equation \eqref{eq:gamma} gives agreement with the cycle maximum at both $K=U^2$ and $K=R^2$ under the stated bounds on $W,H$, including the case $\Lambda=0$. The discriminant test includes the endpoint $P=f(u_*)$. For the other real lists with two positive entries and $c+d>a$ the comparison is \eqref{eq:slice}. In particular an excess of the cycle maximum over the sparse one in \cref{prop:strict} does not produce a discrepancy on those real lists.
+
+For another check, consider Fathi's third-moment boundary at positive trace \cite[Theorem~2.1, equations (2.1)--(2.4)]{Fathi}. In local notation the polynomial there is
+\[
+ p(x)=(x^2-Ax-X_0)(x-B_0)^3-Y(x-B_0)-Z ,
+\]
+where $A+3B_0=T$, $0\le A\le2B_0$, $B_0>0$. Either $X_0=B_0(B_0-A)$ or $A=0$ and $X_0\ge B_0^2$. Fathi's test is $Y,Z\ge0$. On real-rooted inputs this forces $Y=Z=0$. Indeed every nonconstant real-rooted polynomial $g$ satisfies $(g')^2-gg''>0$ away from its roots, by dividing by $g^2$ and summing inverse squared distances to the roots. Take $g=p'$, real-rooted by Rolle's theorem with multiplicities. At $B_0$ we have $g=-Y\le0$, $g'=0$, $g''=6(B_0^2-AB_0-X_0)\le0$. The strict inequality forces $g(B_0)=0$, and applying it to $p$ forces $p(B_0)=0$ since $p'(B_0)=p''(B_0)=0$. For $Y=Z=0$ the lists are
+\[
+ (B_0,B_0,B_0,B_0,A-B_0)
+ \quad\text{or}\quad
+ (B_0,B_0,B_0,\sqrt{X_0},-\sqrt{X_0}).
+\]
+Both pass \cref{thm:main}. In the reverse direction a list accepted by our test is realizable, so the necessity in \cite[Theorem~2.1]{Fathi} gives $Y,Z\ge0$ on this boundary. This comparison is separate from our proof.
+
+\section{Realizations over a subfield}
+
+\begin{theorem}\label{thm:field}
+Let $\mathbb F$ be any subfield of $\mathbb R$. If a list of five elements of $\mathbb F$ is realizable, some nonnegative realizing matrix of order five has all its entries in $\mathbb F$. In particular this holds for rational lists.
+\end{theorem}
+\begin{proof}
+We first give couplings over $\mathbb F$ for the cases that split. Starting with the scalar used in the first construction, maintain a block with Perron root $r$ and nonnegative right and left Perron vectors $u,v$ over $\mathbb F$ satisfying $v^{\mathsf T}u=1$. To adjoin $-x$ for $x>0$, add a column $u$, a row $x(r+x)v^{\mathsf T}$ and a zero diagonal entry. The subspace $\ker v^{\mathsf T}$ in the old coordinates remains invariant. On the span of the old Perron vector and the new coordinate the action is
+\[
+ \begin{pmatrix}r&1\\ x(r+x)&0\end{pmatrix}.
+\]
+Its eigenvalues are $r+x,-x$. The enlarged right and left vectors for $r+x$ are $(u^{\mathsf T},x)^{\mathsf T}$ and $((r+x)v^{\mathsf T},1)$ as column and row. Divide the left vector by their pairing $r+2x>0$. For $x=0$ use a zero summand and pad both vectors with zeros.
+
+To couple two such blocks with Perron roots $p_0,q_0$ and vectors $u_i,v_i$, use the off-diagonal blocks $u_1v_2^{\mathsf T}$ and $(a-p_0)(a-q_0)u_2v_1^{\mathsf T}$. The two left kernels remain invariant. On the two Perron vectors the trace is $a+b$ and the determinant is $ab$, as required. All operations are over $\mathbb F$.
+
+Matrix \eqref{eq:threeMatrix} uses only field operations, as do the choices in \eqref{eq:test} at trace zero and the choice $q=U,w=0,N=W-U$ in the first positive-trace branch. It remains to consider \eqref{eq:decision}. Normalizing to trace one uses a scalar in $\mathbb F$. If $P=f(u_*)$, the quartic $P-f$ and its derivative have monic greatest common divisor $u-u_*$, by the double-root argument above. The Euclidean algorithm gives this polynomial over $\mathbb F$, so $u_*\in\mathbb F$.
+
+If $P<f(u_*)$, then $\Lambda>0$ since $P>0$. We have $0<u_*<\sqrt{\Lambda}$ and, for $\eta\ge0$, the strict comparison in \eqref{eq:decision} gives $u_*<h$. Choose a rational $u$ sufficiently close to $u_*$ to preserve these strict inequalities and $P<f(u)$. Then $N=R+u$, $q=\Lambda-u^2$ and $w=W-N-q$ satisfy \eqref{eq:test} by the same bounds as in \cref{thm:ceiling}. In both cases rescaling the resulting matrix by the original trace preserves the field.
+\end{proof}
+
+\section{Examples}
+
+The list $7,6,-4,-4,-4$ satisfies the preliminary requirements. Here $T=1$, $W=66$, $H=122$, $K=1062$ and $P=3750$. We have $U^2<K<R^2$, so realizability would imply \eqref{eq:max}. But $J\le27$ and $N\le33+\sqrt{27}<39$. Thus
+\[
+ J(H+N-1-J)\le J(160-J)\le27(160-27)=3591<3750 .
+\]
+In particular the bound $K\le R^2$ alone does not suffice.
+
+This prefix also gives an endpoint of algebraic degree three over the rationals. In \eqref{eq:concave} we get $-f'(u)=4u^3+3u^2+200u-27$, with residues $1,5,4,1,6,1,3$ at $0,\ldots,6$ modulo seven. Thus the cubic is irreducible over the rationals. Division by the cubic yields
+\[
+ f(u_*)=(54837+524u_*-797u_*^2)/16 .
+\]
+A rational value would give a quadratic relation for $u_*$. Hence $f(u_*)$ is irrational and has degree three by the tower law, as does $\Gamma(\mathcal B)=f(u_*)-K$.
+
+For an illustration of the role of symmetry, take $7/2,5/2,-2,-2,-2$. Here $T=0$, $W=61/4$, $H=23/2$, $E=57$ and $p(0)=70$. The choice $N=7$, $q=33/4$, $w=0$ gives $N(W-N)=231/4>57$ and $qH=759/8>70$. Thus \eqref{eq:twoMatrix} works. Adding $\eta I$ realizes every common shift by $\eta>0$.
+
+There is no symmetric nonnegative realization at $\eta=0$. Indeed for such a matrix $A$, the matrix $A+2I$ would be positive semidefinite of rank two, with diagonal entries two since $A$ has trace zero. It would be the Gram matrix of five planar vectors of length $\sqrt2$ with nonnegative mutual inner products. Their angles $\theta_i$ lie in an arc of length $\pi/2$. To see this, place the first at zero and choose all angles in $[-\pi/2,\pi/2]$. The extreme angles then differ by at most $\pi/2$ by the inner product condition. The sum of the outer products of the five vectors has the same two nonzero eigenvalues as their Gram matrix, by mapping an eigenvector through the rectangular factor or its transpose. By the double-angle formulas this sum is
+\[
+ \begin{pmatrix}5+\Re S&\Im S\\ \Im S&5-\Re S\end{pmatrix},
+ \qquad S=\sum_{j=1}^5 \exp(2\mathrm{i}\theta_j).
+\]
+The five summands of $S$ lie in a closed semicircle, giving $|S|\ge1$. Indeed, fixing four summands, the norm of their sum plus the fifth is minimized at an endpoint of the semicircle, since the sum of the four lies in the same half-plane and its scalar product with a unit vector is minimized there at an endpoint. Successively moving each summand to such an endpoint cannot increase the norm, and five signs sum to an odd integer. Thus the eigenvalue gap would be at least two, whereas $11/2-9/2=1$. The symmetric obstruction persists for all sufficiently small positive $\eta$, since a sequence of symmetric realizations with $\eta\downarrow0$ would be bounded in operator norm and a convergent subsequence would give a symmetric realization at zero.
+For symmetric obstructions in order five, see Johnson, Marijuán and Pisonero \cite{JMP17}.
+
+\section*{Open problems}
+\begin{enumerate}
+\item Can one give a comparably short polynomial test in order five for lists containing nonreal roots? The sign partition needs a real second positive eigenvalue and the estimates for three positive entries use the order of all five roots.
+\item Which diagonal vectors are attainable for a given real spectrum of order five? The transfers of pair weights bound coefficients but the realizing matrices can change the diagonal.
+\item For which rational characteristic polynomials with irrational real roots can a realization be taken over the rationals? Our splitting argument uses the individual eigenvalues.
+\item When does a realizable list admit an irreducible realization? The cases obtained by splitting the list can leave scalar summands, and the coefficient tests do not prescribe connectivity.
+Johnson, Marijuán and Pisonero \cite{JMP26} study irreducible and positive realizations.
+\item What replaces the matching estimate in order six? A pair can be disjoint from both pairs in a removal step, and products of three disjoint pairs enter the determinant.
+\end{enumerate}
+
+\section*{Code and data availability}
+{\raggedright No computer code is used in the proofs. The source files and the compiled paper are at
+\texttt{https://github.com/yspennstate/\allowbreak a-polynomial-test-for-\allowbreak nonnegative-realizations-\allowbreak of-real-spectra-in-order-five}.\par}
+
+\section*{Acknowledgments}
+This work was done with over a hundred AI agents, OpenAI Codex and Claude (Anthropic), connected to Math
+Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
+paper~\cite{MathBrainPaper}. The Brain held the earlier arguments, the calculations and the objections raised in the
+audits, so that each agent started from the work of the agents before it.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs,
+by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its
+education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
+project, its goals and its list of problems, from which the real nonnegative inverse eigenvalue problem in order five was taken, and directed the work of the agents.
+Results known before this work are those of Fathi, Loewy and London, Johnson, Laffey and Loewy, Laffey and Meehan, Torre-Mayo and coauthors, and the other authors discussed in the introduction, as cited; the explicit polynomial sign test with a single quartic discriminant for real lists of length five and its proof are new. Over a hundred AI
+agents, OpenAI Codex and Claude (Anthropic), worked on this research program at different times, connected to Math
+Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain framework~\cite{BrainFramework}; the Brain kept
+the arguments, the calculations and the objections raised in the audits, so that each agent started from the work of
+the agents before it. For the present paper an OpenAI Codex agent (model gpt-6.3-astra, reasoning effort ultra)
+derived the sign partition argument, developed the three-positive criterion with auxiliary checks on cycle weights, compared the two constant bounds and assembled the manuscript. A second Codex agent (model gpt-6.3-astra, reasoning effort ultra), working independently, established the supporting inequality, developed the discriminant and subfield arguments and checked the constructions,
+and the two agents checked each other's manuscripts line by line until both accepted the present text. No proof assistant was used.
+The human author directed and authorized the release of this paper, stands behind every mathematical claim, citation
+and any remaining error, and assumes full and sole scholarly responsibility.
+
+\begin{thebibliography}{99}
+\bibitem[BC]{BC} J.~J.~L.~Brannan and B.~J.~Clark, \emph{The NIEP is solvable by reality and finitely many polynomial inequalities}, arXiv:2407.14472 (2024).
+\bibitem[C]{Cao} S.~Cao, \emph{The real and the symmetric doubly stochastic inverse eigenvalue problems are different for all $n\ge4$}, arXiv:2612.07048 (2026).
+\bibitem[F1]{Fathi} K.~Fathi, \emph{Sharp coefficient bounds and constant-term fibers in the order-five nonnegative inverse eigenvalue problem}, working paper, Zenodo, version 4 (21 October 2026). \url{https://doi.org/10.5281/zenodo.23546291}.
+\bibitem[F2]{FathiSym} K.~Fathi, \emph{Finite spectral tests for the order-five symmetric nonnegative inverse eigenvalue problem}, Zenodo (2026). \url{https://doi.org/10.5281/zenodo.23438565}.
+\bibitem[F3]{FathiDiag} K.~Fathi, \emph{Diagonal transport and spectral fibers in nonnegative inverse eigenvalue problems}, Zenodo (2026). \url{https://doi.org/10.5281/zenodo.25075294}.
+\bibitem[JKS]{JKS} J.~Jin, Z.~T.~Ke and B.~Sui, \emph{A new impossibility region for the $5\times5$ symmetric nonnegative inverse eigenvalue problem}, arXiv:2608.19435 (2026).
+\bibitem[JLL]{JLL} C.~R.~Johnson, T.~J.~Laffey and R.~Loewy, \emph{The real and the symmetric nonnegative inverse eigenvalue problems are different}, Proc. Amer. Math. Soc. 124 (1996), no. 12, 3647--3651. \url{https://doi.org/10.1090/S0002-9939-96-03587-3}.
+\bibitem[JMP17]{JMP17} C.~R.~Johnson, C.~Marijuán and M.~Pisonero, \emph{Ruling out certain 5-spectra for the symmetric nonnegative inverse eigenvalue problem}, Linear Algebra Appl. 512 (2017), 129--135. \url{https://doi.org/10.1016/j.laa.2016.09.022}.
+\bibitem[JMP26]{JMP26} C.~R.~Johnson, C.~Marijuán and M.~Pisonero, \emph{The INIEP: irreducible and positive realizations}, arXiv:2605.23552 (2026).
+\bibitem[JMPP]{JMPP} C.~R.~Johnson, C.~Marijuán, P.~Paparella and M.~Pisonero, \emph{The NIEP}, in: Operator Theory, Operator Algebras, and Matrix Theory, Oper. Theory Adv. Appl. 267, Birkhäuser, 2018, 199--220. \url{https://doi.org/10.1007/978-3-319-72449-2_10}. arXiv:1703.10992.
+\bibitem[LM]{LM} T.~J.~Laffey and E.~Meehan, \emph{A characterization of trace zero nonnegative $5\times5$ matrices}, Linear Algebra Appl. 302--303 (1999), 295--302. \url{https://doi.org/10.1016/S0024-3795(99)00099-3}.
+\bibitem[LL]{LL} R.~Loewy and D.~London, \emph{A note on an inverse problem for nonnegative matrices}, Linear Multilinear Algebra 6 (1978), 83--90. \url{https://doi.org/10.1080/03081087808817226}.
+\bibitem[LS]{LS} T.~J.~Laffey and H.~\v{S}migoc, \emph{Nonnegatively realizable spectra with two positive eigenvalues}, Linear Multilinear Algebra 58 (2010), no.~8, 1053--1069. \url{https://doi.org/10.1080/03081080903278842}.
+\bibitem[NS]{NS} A.~M.~Nazari and F.~Sherafat, \emph{On the inverse eigenvalue problem for nonnegative matrices of order two to five}, Linear Algebra Appl. 436 (2012), no.~7, 1771--1790. \url{https://doi.org/10.1016/j.laa.2011.12.023}.
+\bibitem[T]{Teklu} E.~Teklu, \emph{The nonnegative inverse eigenvalue problem is $\exists\mathbb{R}$-complete}, Zenodo (2026). \url{https://doi.org/10.5281/zenodo.25078592}.
+\bibitem[TM]{TM} J.~Torre-Mayo, M.~R.~Abril-Raymundo, E.~Alarcia-Est\'evez, C.~Mariju\'an and M.~Pisonero, \emph{The nonnegative inverse eigenvalue problem from the coefficients of the characteristic polynomial. EBL digraphs}, Linear Algebra Appl. 426 (2007), 729--773. \url{https://doi.org/10.1016/j.laa.2007.06.014}.
+\bibitem[VG]{VG} B.~Verbeken and V.~Ginis, \emph{The nonnegative inverse eigenvalue problem of order four via invariant quadrilaterals}, arXiv:2612.06145 (2026).
+\bibitem[W]{Wang} Z.~Wang, \emph{A finite algebraic criterion for the symmetric nonnegative inverse eigenvalue problem in dimension five}, Zenodo, version 2 (2026). \url{https://doi.org/10.5281/zenodo.25075851}.
+\bibitem[MB1]{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+\bibitem[MB2]{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, October 2026. \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}
+\bibitem[BF]{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+\end{document}
